@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVault | Hollywood Movies</title>
+<style>
+:root{--bg:#090b10;--panel:#141821;--muted:#9ba3b4;--red:#e50914;--line:#262d3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#08090d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
+nav{display:flex;gap:22px;color:#c7ccda;font-size:14px}nav a{color:inherit;text-decoration:none}
+button,.btn{border:0;border-radius:7px;padding:11px 16px;background:var(--red);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#252c39}.admin{font-size:13px}
+.hero{min-height:380px;padding:70px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#080a0f 5%,rgba(8,10,15,.82) 48%,rgba(8,10,15,.15)),linear-gradient(0deg,#090b10,transparent 40%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:570px}.eyebrow{color:#ff555d;font-size:12px;font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:14px 0}.hero p{color:#c3c8d2;line-height:1.6;max-width:510px}.actions{display:flex;gap:12px;margin-top:22px}
+main{padding:30px 5% 60px}.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.toolbar h2{margin:0;font-size:25px}.search{background:#151a24;border:1px solid var(--line);padding:12px 14px;border-radius:8px;color:white;min-width:min(280px,100%)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.filter{background:#1a202b;color:#d5d9e2;border:1px solid var(--line);padding:8px 13px;border-radius:20px;font-size:13px}.filter.active{background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:20px}.movie{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.2s}.movie:hover{transform:translateY(-4px);border-color:#596174}.poster{height:235px;background:linear-gradient(135deg,#283044,#11151e);display:flex;align-items:center;justify-content:center;color:#8f98aa;font-size:13px;text-align:center;padding:15px;position:relative}.poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.movie-info{padding:12px}.movie-info h3{font-size:15px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted)}.watch{width:100%;margin-top:11px;padding:9px;font-size:12px}
+.empty{padding:45px 15px;text-align:center;color:var(--muted);border:1px dashed #343c4c;border-radius:10px;grid-column:1/-1}
+.admin-panel{display:none;margin:28px 0;padding:22px;background:#151a24;border:1px solid #394254;border-radius:12px}.admin-panel.open{display:block}.admin-panel h2{margin-top:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#c5cbd7}.field input,.field select,.field textarea{background:#0c1017;border:1px solid #343c4c;color:white;border-radius:7px;padding:11px;font:inherit;width:100%}.hint{color:var(--muted);font-size:12px;line-height:1.5}.file-label{display:inline-block;background:#252c39;padding:10px 14px;border-radius:7px;cursor:pointer}.file-label input{display:none}
+.player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10;align-items:center;justify-content:center;padding:20px}.player.open{display:flex}.player-box{width:min(900px,100%);background:#111722;padding:15px;border-radius:10px}.player-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.player video{width:100%;max-height:70vh;background:#000}.close{background:#333}
+footer{border-top:1px solid var(--line);padding:25px 5%;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:650px){header{padding:0 4%;height:64px}nav{display:none}.hero{min-height:340px;padding:45px 6%}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster{height:190px}main{padding:25px 4%}.toolbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CINE<span>VAULT</span></div>
+  <nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#about">About</a></nav>
+  <button class="admin" id="adminToggle">Admin Upload</button>
+</header>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">YOUR MOVIE COLLECTION</div>
+  <h1>Hollywood.<br>At Your Fingertips.</h1>
+  <p>Explore your personal collection of Hollywood movies. Add movie details and choose a video file from your device in the admin section.</p>
+  <div class="actions"><button onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Explore Movies</button><button class="secondary" onclick="toggleAdmin()">Admin Panel</button></div>
+ </div>
+</section>
+<main>
+ <section class="admin-panel" id="adminPanel">
+  <h2>Private Admin Upload</h2>
+  <p class="hint">यह starter demo है: चुनी गई वीडियो इसी ब्राउज़र में स्थानीय रूप से preview होगी। इसे ऑनलाइन सेव करने और सचमुच private admin login के लिए server, database और secure authentication जोड़ना होगा।</p>
+  <form id="movieForm" class="form-grid">
+   <div class="field"><label for="title">Movie title *</label><input id="title" required placeholder="e.g. Interstellar"></div>
+   <div class="field"><label for="year">Release year</label><input id="year" type="number" min="1888" max="2100" placeholder="2026"></div>
+   <div class="field"><label for="genre">Category</label><select id="genre"><option>Action</option><option>Adventure</option><option>Comedy</option><option>Drama</option><option>Horror</option><option>Sci-Fi</option><option>Thriller</option><option>Animation</option><option>Other</option></select></div>
+   <div class="field"><label for="poster">Poster image (optional)</label><input id="poster" type="file" accept="image/*"></div>
+   <div class="field full"><label for="video">Movie video file *</label><input id="video" type="file" accept="video/*" required><span class="hint">बड़ी movie files इस demo में upload नहीं होतीं; file आपके browser में ही खुलती है।</span></div>
+   <div class="field full"><label for="description">Description</label><textarea id="description" rows="2" placeholder="Short movie description..."></textarea></div>
+   <div class="field full"><button type="submit">Add Movie to This Page</button></div>
+  </form>
+ </section>
+ <section id="movies">
+  <div class="toolbar"><h2>Featured Movies</h2><input class="search" id="search" placeholder="Search movies..."></div>
+  <div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Action">Action</button><button class="filter" data-filter="Adventure">Adventure</button><button class="filter" data-filter="Comedy">Comedy</button><button class="filter" data-filter="Horror">Horror</button><button class="filter" data-filter="Sci-Fi">Sci-Fi</button><button class="filter" data-filter="Thriller">Thriller</button></div>
+  <div class="grid" id="movieGrid">
+   <article class="movie"><div class="poster">Your movie poster</div><div class="movie-info"><h3>Your first movie</h3><div class="meta">Add movies from Admin Upload</div></div></article>
+  </div>
+ </section>
+</main>
+<div class="player" id="player"><div class="player-box"><div class="player-top"><strong id="playerTitle">Movie</strong><button class="close" onclick="closePlayer()">Close</button></div><video id="videoPlayer" controls playsinline></video></div></div>
+<footer id="about">CINEVAULT — Personal movie library template. Upload and share only films you own or are authorized to distribute. Demo files are not sent to a server.</footer>
+<script>
+let movies=[],activeFilter='All';
+const grid=document.getElementById('movieGrid');
+function toggleAdmin(){document.getElementById('adminPanel').classList.toggle('open')}
+document.getElementById('adminToggle').addEventListener('click',toggleAdmin);
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=movies.filter(m=>(activeFilter==='All'||m.genre===activeFilter)&&m.title.toLowerCase().includes(q));
+ grid.innerHTML='';
+ if(!list.length){grid.innerHTML='<div class="empty">No movies found. Use Admin Upload to add your first movie.</div>';return}
+ list.forEach(m=>{
+  const card=document.createElement('article');card.className='movie';
+  const poster=document.createElement('div');poster.className='poster';
+  if(m.poster){const img=document.createElement('img');img.src=m.poster;img.alt=m.title+' poster';poster.appendChild(img)}else poster.textContent='MOVIE';
+  const info=document.createElement('div');info.className='movie-info';
+  const h=document.createElement('h3');h.textContent=m.title;
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=[m.year,m.genre].filter(Boolean).join(' • ');
+  const btn=document.createElement('button');btn.className='watch';btn.textContent='▶ Watch';btn.onclick=()=>openPlayer(m);
+  info.append(h,meta);if(m.description){const d=document.createElement('p');d.className='hint';d.textContent=m.description;info.appendChild(d)}info.appendChild(btn);card.append(poster,info);grid.appendChild(card);
+ });
+}
+document.getElementById('movieForm').addEventListener('submit',e=>{
+ e.preventDefault();const video=document.getElementById('video').files[0];if(!video)return;
+ const posterFile=document.getElementById('poster').files[0];
+ const addMovie=posterUrl=>{movies.unshift({title:document.getElementById('title').value.trim(),year:document.getElementById('year').value,genre:document.getElementById('genre').value,description:document.getElementById('description').value,videoUrl:URL.createObjectURL(video),poster:posterUrl});render();e.target.reset();document.getElementById('adminPanel').classList.remove('open');document.getElementById('movies').scrollIntoView({behavior:'smooth'})};
+ if(posterFile){const r=new FileReader();r.onload=()=>addMovie(r.result);r.readAsDataURL(posterFile)}else addMovie('');
+});
+function openPlayer(m){document.getElementById('playerTitle').textContent=m.title;const v=document.getElementById('videoPlayer');v.src=m.videoUrl;document.getElementById('player').classList.add('open');v.play().catch(()=>{})}
+function closePlayer(){const v=document.getElementById('videoPlayer');v.pause();v.removeAttribute('src');v.load();document.getElementById('player').classList.remove('open')}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('filters').addEventListener('click',e=>{if(!e.target.matches('button'))return;activeFilter=e.target.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===e.target));render()});
+</script>
+</body>
+</html>
